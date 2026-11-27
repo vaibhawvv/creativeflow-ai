@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="CreativeFlow is a simple creative workspace for design briefs, prompts, and project planning." />
+  <title>CreativeFlow — Creative workspace</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home"><span class="brand-mark">✳</span> CreativeFlow</a>
+    <span class="top-note">A little space for big ideas</span>
+  </header>
+
+  <main class="shell" id="home">
+    <section class="hero">
+      <p class="eyebrow">YOUR CREATIVE WORKSPACE</p>
+      <h1>Make room for<br /><span>better ideas.</span></h1>
+      <p class="hero-copy">Shape a thought into a brief, keep your best prompts close, and give your next creative project a clear direction.</p>
+      <div class="hero-actions">
+        <a class="button primary" href="#brief">Create a brief <span>↗</span></a>
+        <a class="text-link" href="#library">Explore prompt library ↓</a>
+      </div>
+    </section>
+
+    <section class="stats" aria-label="Workspace overview">
+      <div><strong id="brief-count">0</strong><span>Saved briefs</span></div>
+      <div><strong id="prompt-count">0</strong><span>Saved prompts</span></div>
+      <div><strong>∞</strong><span>Ideas to explore</span></div>
+    </section>
+
+    <section class="section" id="brief">
+      <div class="section-heading"><div><p class="eyebrow">01 / START WITH AN IDEA</p><h2>Creative brief generator</h2></div><span class="section-index">BRIEF</span></div>
+      <div class="panel brief-grid">
+        <form id="brief-form" class="form-stack">
+          <label>What's the project called?<input id="project-name" required maxlength="80" placeholder="e.g. A new identity for a coffee brand" /></label>
+          <label>What are you creating?<select id="project-type"><option>Brand identity</option><option>Poster / Campaign</option><option>Social media design</option><option>Website / UI design</option><option>Editorial / Magazine</option><option>AI artwork</option><option>Other</option></select></label>
+          <label>Describe your idea<textarea id="project-idea" required rows="4" placeholder="Describe the idea, the audience, the mood, or the problem you want to solve..."></textarea></label>
+          <label>Visual direction<input id="project-style" placeholder="e.g. Minimal, editorial, warm, experimental" /></label>
+          <button class="button primary" type="submit">Generate my brief <span>✳</span></button>
+        </form>
+        <div class="output-wrap">
+          <div class="output-top"><span class="eyebrow">YOUR CREATIVE BRIEF</span><span class="live-dot">● READY</span></div>
+          <div id="brief-output" class="brief-output" aria-live="polite"><p class="placeholder">Your brief will appear here.<br />Start with a thought. We'll give it structure.</p></div>
+          <div class="output-actions"><button class="button secondary" id="copy-brief" type="button" disabled>Copy brief</button><button class="button ghost" id="save-brief" type="button" disabled>Save brief +</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="library">
+      <div class="section-heading"><div><p class="eyebrow">02 / KEEP THE GOOD ONES</p><h2>Prompt library</h2></div><span class="section-index">PROMPTS</span></div>
+      <div class="panel library-panel">
+        <form id="prompt-form" class="prompt-form">
+          <label class="grow">Prompt title<input id="prompt-title" required maxlength="80" placeholder="e.g. Cinematic product photography" /></label>
+          <label class="grow">Category<select id="prompt-category"><option>Photography</option><option>Branding</option><option>Illustration</option><option>Typography</option><option>UI / UX</option><option>Other</option></select></label>
+          <button class="button primary add-button" type="submit">Add prompt +</button>
+          <label class="full">Your prompt<textarea id="prompt-body" required rows="3" placeholder="Write or paste your reusable prompt here..."></textarea></label>
+        </form>
+        <div class="library-toolbar"><span class="eyebrow">YOUR SAVED PROMPTS</span><input id="prompt-search" class="search" type="search" placeholder="Search prompts..." aria-label="Search prompts" /></div>
+        <div id="prompt-list" class="prompt-list"><p class="placeholder">No prompts yet. Save one you use often.</p></div>
+      </div>
+    </section>
+
+    <section class="section" id="planner">
+      <div class="section-heading"><div><p class="eyebrow">03 / MAKE IT HAPPEN</p><h2>Project planner</h2></div><span class="section-index">PLANNER</span></div>
+      <div class="panel planner-panel">
+        <form id="task-form" class="task-form"><label class="grow">Next step<input id="task-input" required maxlength="120" placeholder="e.g. Collect visual references" /></label><button class="button primary" type="submit">Add task +</button></form>
+        <ul id="task-list" class="task-list"><li class="placeholder">Your next steps will show up here.</li></ul>
+      </div>
+    </section>
+
+    <footer><span>CREATIVEFLOW / MADE FOR CURIOUS MINDS</span><span>Your work is saved in this browser.</span></footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
